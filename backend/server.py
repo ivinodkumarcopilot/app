@@ -131,13 +131,13 @@ async def create_session(session_id: str, response: Response):
 
 
 @api_router.get("/auth/me", response_model=User)
-async def get_me(user: User = Depends(lambda: get_current_user(db))):
+async def get_me(user: User = Depends(get_current_user_dep)):
     """Get current user info"""
     return user
 
 
 @api_router.post("/auth/logout")
-async def logout(response: Response, user: User = Depends(lambda: get_current_user(db))):
+async def logout(response: Response, user: User = Depends(get_current_user_dep)):
     """Logout user"""
     # Delete session from database
     await db.user_sessions.delete_many({"user_id": user.user_id})
