@@ -45,6 +45,29 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+# ==================== DEPENDENCY FUNCTIONS ====================
+
+async def get_current_user_dep(
+    authorization: Optional[str] = Header(None),
+    session_token: Optional[str] = Cookie(None)
+) -> User:
+    """Dependency to get current authenticated user"""
+    return await get_current_user(db, authorization, session_token)
+
+async def get_current_approved_user_dep(
+    authorization: Optional[str] = Header(None),
+    session_token: Optional[str] = Cookie(None)
+) -> User:
+    """Dependency to get current authenticated and approved user"""
+    return await get_current_approved_user(db, authorization, session_token)
+
+async def get_current_admin_user_dep(
+    authorization: Optional[str] = Header(None),
+    session_token: Optional[str] = Cookie(None)
+) -> User:
+    """Dependency to get current authenticated admin user"""
+    return await get_current_admin_user(db, authorization, session_token)
+
 # ==================== AUTH ENDPOINTS ====================
 
 @api_router.post("/auth/session")
